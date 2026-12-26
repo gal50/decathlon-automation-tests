@@ -7,3 +7,5 @@ class CategoryPage(BasePage):
         return self.page.locator(".u-typo-title-l.listing-page_title").inner_text()
     def get_products_count(self):
         return self.page.locator("main article").count()
+    def get_product_names (self):
+        return self.page.locator ("main article h2").all_text_contents()
