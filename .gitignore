@@ -1,5 +1,6 @@
 .venv/
 _pycache_/
+*.py[cod]
 .pytest_cache/
 screenshots/
 test-results/
