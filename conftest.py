@@ -1,0 +1,20 @@
+import pytest
+from pages.home_page import HomePage
+
+
+@pytest.fixture(scope="class", autouse=True)
+def setup_page_class(request, browser):
+    context = browser.new_context(
+        viewport={"width": 1440, "height": 900},
+        locale="he-IL",
+        timezone_id="Asia/Jerusalem",
+    )
+    page = context.new_page()
+
+    request.cls.page = page
+    request.cls.home_page = HomePage(page)
+    request.cls.home_page.open()
+
+    yield
+
+    context.close()
