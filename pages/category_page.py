@@ -9,3 +9,10 @@ class CategoryPage(BasePage):
         return self.page.locator("main article").count()
     def get_product_names (self):
         return self.page.locator ("main article h2").all_text_contents()
+    def get_product_prices(self):
+        price_elements = self.page.locator('main article [data-testid="current-price"]')
+        prices = []
+        for i in range(price_elements.count()):
+            value = price_elements.nth(i).get_attribute("data-value")
+            prices.append(float(value))
+        return prices
