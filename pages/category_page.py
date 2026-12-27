@@ -16,3 +16,6 @@ class CategoryPage(BasePage):
             value = price_elements.nth(i).get_attribute("data-value")
             prices.append(float(value))
         return prices
+    def sort_by_lowest_price(self):
+        self.page.locator(".js-sort-by").select_option(value="price_asc")
+        self.page.wait_for_timeout(3000)

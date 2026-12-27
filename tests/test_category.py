@@ -23,6 +23,13 @@ class TestCategoryPage:
         assert len(prices)==self.category_page.get_products_count()
         for price in prices:
             assert price > 0
+     # Suitcases category: tents sorting has a known bug (319.9 item in 3rd place)
+    def test_price_sorted_low_to_high(self):
+        self.page.goto("https://www.decathlon.co.il/24138-מזוודות")
+        self.category_page.sort_by_lowest_price()
+        prices = self.category_page.get_product_prices()
+        assert len(prices) > 0
+        assert prices == sorted(prices)
 
 
 
