@@ -31,6 +31,11 @@ class TestCategoryPage:
         assert len(prices) > 0
         assert prices == sorted(prices)
 
-
-
+    def test_fillter_products_by_price(self):
+         self.page.goto("https://www.decathlon.co.il/8186-גוגלס")
+         prices = self.category_page.get_product_prices()
+         cheap = [price for price in prices if price < 200]
+         assert len(cheap) > 0
+         for price in cheap:
+            assert price < 200
            
