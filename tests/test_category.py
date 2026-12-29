@@ -45,6 +45,13 @@ class TestCategoryPage:
           assert len(prices) > 0
           assert max(prices) > min(prices)
 
+    def test_click_product_opens_product_page(self):
+         self.page.goto("https://www.decathlon.co.il/7421-טיפוס")
+         self.category_page.click_first_product()
+         assert "/p/" in self.page.url
+
+
+
 
 
          

@@ -19,3 +19,6 @@ class CategoryPage(BasePage):
     def sort_by_lowest_price(self):
         self.page.locator(".js-sort-by").select_option(value="price_asc")
         self.page.wait_for_timeout(3000)
+
+    def click_first_product(self):
+        self.page.locator("main article .js-product-card-link").first.click()
