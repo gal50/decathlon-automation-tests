@@ -50,8 +50,14 @@ class TestCategoryPage:
          self.category_page.click_first_product()
          assert "/p/" in self.page.url
 
+    def test_filter_by_size_41(self):
+        self.page.goto('https://www.decathlon.co.il/24457-נעלי-ריצה?filters=%7B"size_groups"%3A%5B"42**2800**41"%5D%7D')
+        self.page.wait_for_selector("main article", timeout=15000)
+        assert self.category_page.get_products_count() > 0
+             
 
 
+ 
 
 
          

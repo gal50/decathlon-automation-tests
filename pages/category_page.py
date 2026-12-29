@@ -22,3 +22,9 @@ class CategoryPage(BasePage):
 
     def click_first_product(self):
         self.page.locator("main article .js-product-card-link").first.click()
+       
+    def fillter_by_size_41(self):
+        print("size count:", self.page.locator('[data-filter-value="42*2800*41"]').count())
+        self.page.locator(".js-catalog-drawer-trigger:visible").click()
+        self.page.locator("summary", has_text="לפי מידה").last.dispatch_event("click")
+        self.page.wait_for_timeout(3000)
