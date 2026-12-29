@@ -38,4 +38,16 @@ class TestCategoryPage:
          assert len(cheap) > 0
          for price in cheap:
             assert price < 200
+
+    def test_max_price_greater_than_min_price(self):
+          self.page.goto("https://www.decathlon.co.il/7765-קמפינג")
+          prices = self.category_page.get_product_prices()
+          assert len(prices) > 0
+          assert max(prices) > min(prices)
+
+
+
+         
+
+
            
