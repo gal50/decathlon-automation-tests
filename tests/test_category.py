@@ -71,7 +71,13 @@ class TestCategoryPage:
          self.page.goto("https://www.decathlon.co.il/24579-חולצות-ספורט") 
          names = self.category_page.get_product_names()
          assert len(names) == len(set(names))
-         
+
+    def test_add_to_cart(self):
+         self.page.goto("https://www.decathlon.co.il/8406-אופניים-לילדים")
+         self.category_page.click_first_product()
+         self.product_page.add_to_cart()
+         message = self.product_page.get_added_message()
+         assert message == "נוסף לעגלה"
 
 
 
