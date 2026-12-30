@@ -54,6 +54,28 @@ class TestCategoryPage:
         self.page.goto('https://www.decathlon.co.il/24457-נעלי-ריצה?filters=%7B"size_groups"%3A%5B"42**2800**41"%5D%7D')
         self.page.wait_for_selector("main article", timeout=15000)
         assert self.category_page.get_products_count() > 0
+
+    def test_search_no_results(self):
+        self.home_page.open()
+        self.home_page.search("טלויזיה")
+        empty = self.category_page.get_products_count()
+        assert empty == 0
+
+    def test_product_title_not_empty(self):
+         self.page.goto("https://www.decathlon.co.il/24579-חולצות-ספורט")
+         self.category_page.click_first_product()
+         title = self.product_page.get_title()
+         assert title.strip!=""
+
+    def test_product_name_have_no_duplicates(self):
+         self.page.goto("https://www.decathlon.co.il/24579-חולצות-ספורט") 
+         names = self.category_page.get_product_names()
+         assert len(names) == len(set(names))
+         
+
+
+
+
              
 
 

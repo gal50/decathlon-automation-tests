@@ -40,4 +40,4 @@ class HomePage(BasePage):
        self.page.locator(".page-header_search-trigger").click()
        self.page.locator("[name=query]").fill (term)
        self.page.keyboard.press("Enter")
-       self.page.wait_for_selector("main article", timeout=15000)
+       self.page.wait_for_timeout(5000)
