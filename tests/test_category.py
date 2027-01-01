@@ -79,6 +79,17 @@ class TestCategoryPage:
          message = self.product_page.get_added_message()
          assert message == "נוסף לעגלה"
 
+    def  test_product_price_positive(self):
+          self.page.goto("https://www.decathlon.co.il/8406-אופניים-לילדים")
+          self.category_page.click_first_product()
+          price = self.product_page.get_price()
+          assert price > 0
+
+
+                  
+
+    
+
 
 
 

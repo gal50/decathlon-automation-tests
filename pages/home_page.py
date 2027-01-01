@@ -31,7 +31,7 @@ class HomePage(BasePage):
 
     def click_whatsapp(self):
         with self.page.expect_popup() as popup_info:
-            self.page.locator('a[href*="wa.me/"]').first.click()
+         self.page.locator('a[href*="wa.me/"]').first.click()
         popup = popup_info.value
         popup.wait_for_timeout(2000)
         return popup
@@ -41,3 +41,6 @@ class HomePage(BasePage):
        self.page.locator("[name=query]").fill (term)
        self.page.keyboard.press("Enter")
        self.page.wait_for_timeout(5000)
+
+    def get_title(self):
+        return self.page.title()
