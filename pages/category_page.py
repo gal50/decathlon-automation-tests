@@ -23,6 +23,10 @@ class CategoryPage(BasePage):
     def click_first_product(self):
         self.page.locator("main article .js-product-card-link").first.click()
        
+    def go_to_cart(self):
+        self.page.locator('[data-testid="action-navigate-to-cart"]').first.click()
+    
+
 
     
     

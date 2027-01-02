@@ -10,3 +10,12 @@ class ProductPage:
        return self.page.locator(".popin-header__notification").inner_text()
    def get_price(self):
        return float (self.page.locator(".product-prices.js-product-prices.u-stack-xs").get_attribute("data-price-amount"))
+   def remove_product_from_cart(self):
+       self.page.wait_for_selector('[data-testid="item-0-actions"] button')
+       self.page.locator('[data-testid="item-0-actions"] button:visible').first.scroll_into_view_if_needed()
+       self.page.locator('[data-testid="item-0-actions"] button:visible').first.click()
+   def get_empty_cart_message(self):
+       return self.page.locator('[data-testid="empty-cart-content"]').inner_text()
+        
+   
+    

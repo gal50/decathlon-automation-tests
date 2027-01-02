@@ -85,6 +85,24 @@ class TestCategoryPage:
           price = self.product_page.get_price()
           assert price > 0
 
+    def test_delete_product_from_cart(self):
+          self.page.goto("https://www.decathlon.co.il/8406-אופניים-לילדים")
+          self.category_page.click_first_product()
+          self.product_page.add_to_cart()
+          self.category_page.go_to_cart()
+          self.product_page.remove_product_from_cart()
+          empty_message = self.product_page.get_empty_cart_message()
+          assert "עגלת הקניות ריקה" in empty_message
+
+          
+          
+
+
+
+               
+
+              
+
 
                   
 
