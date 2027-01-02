@@ -86,13 +86,25 @@ class TestCategoryPage:
           assert price > 0
 
     def test_delete_product_from_cart(self):
-          self.page.goto("https://www.decathlon.co.il/8406-אופניים-לילדים")
+         self.page.goto("https://www.decathlon.co.il/8406-אופניים-לילדים")
+         self.category_page.click_first_product()
+         self.product_page.add_to_cart()
+         self.category_page.go_to_cart()
+         self.product_page.remove_product_from_cart()
+         empty_message = self.product_page.get_empty_cart_message()
+         assert "עגלת הקניות ריקה" in empty_message
+
+    def test_select_size_add_to_cart(self):
+          self.page.goto("https://www.decathlon.co.il/24576-טייצים")
           self.category_page.click_first_product()
+          self.product_page.select_size()
           self.product_page.add_to_cart()
-          self.category_page.go_to_cart()
-          self.product_page.remove_product_from_cart()
-          empty_message = self.product_page.get_empty_cart_message()
-          assert "עגלת הקניות ריקה" in empty_message
+          message = self.product_page.get_added_message()
+          assert message == "נוסף לעגלה"
+
+
+
+               
 
           
           

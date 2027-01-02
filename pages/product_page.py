@@ -15,7 +15,9 @@ class ProductPage:
        self.page.locator('[data-testid="item-0-actions"] button:visible').first.scroll_into_view_if_needed()
        self.page.locator('[data-testid="item-0-actions"] button:visible').first.click()
    def get_empty_cart_message(self):
-       return self.page.locator('[data-testid="empty-cart-content"]').inner_text()
+       return self.page.locator('[data-testid="empty-cart-content"]').inner_text()  
+   def select_size(self):
+       self.page.locator('select[name="size-selector"]').select_option(index=1)
         
    
     
